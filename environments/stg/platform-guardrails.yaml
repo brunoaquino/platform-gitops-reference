@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-guardrails-stg
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  labels:
+    platform.brunoaquino.dev/env: stg
+    platform.brunoaquino.dev/source: kustomize
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/brunoaquino/platform-gitops-reference.git
+    targetRevision: main
+    path: apps/platform-guardrails/overlays/stg
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: catalog-stg
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

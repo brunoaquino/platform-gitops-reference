@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-stg
+  namespace: argocd
+  labels:
+    platform.brunoaquino.dev/env: stg
+    platform.brunoaquino.dev/role: app-of-apps
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/brunoaquino/platform-gitops-reference.git
+    targetRevision: main
+    path: environments/stg
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

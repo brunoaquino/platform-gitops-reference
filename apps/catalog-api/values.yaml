@@ -1,0 +1,38 @@
+# Shared defaults. Environment files overlay this. Do not put secrets here.
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  # DEV may use the tag. STG/PROD must set digest and leave tag empty.
+  tag: "6.7.1"
+  digest: ""
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+serviceAccount:
+  create: true
+  name: ""
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 9898
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+podAnnotations: {}
+
+env: dev

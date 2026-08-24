@@ -1,0 +1,10 @@
+apiVersion: v2
+name: catalog-api
+description: Stand-in HTTP API for the GitOps reference. podinfo is the runtime, not a product claim.
+type: application
+version: 0.1.0
+appVersion: "6.7.1"
+home: https://github.com/brunoaquino/platform-gitops-reference
+maintainers:
+  - name: Bruno Carvalho de Aquino
+    url: https://github.com/brunoaquino

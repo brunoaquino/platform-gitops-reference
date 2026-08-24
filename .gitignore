@@ -1,0 +1,30 @@
+# local kube / kind leftovers — never commit a real kubeconfig
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+.kube/
+
+# secrets and env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+secrets/
+**/secret*.yaml
+**/sealed-secret*.yaml
+
+# tooling
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# helm
+charts/*.tgz
+*.tgz
+.helm/
+
+# render output
+/tmp-render/

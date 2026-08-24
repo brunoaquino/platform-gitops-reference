@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: catalog-dev
+resources:
+  - ../../base
+  - allow-all-ingress.yaml
+labels:
+  - pairs:
+      platform.brunoaquino.dev/env: dev
+patches:
+  - path: quota-patch.yaml
+  - path: delete-default-deny.yaml

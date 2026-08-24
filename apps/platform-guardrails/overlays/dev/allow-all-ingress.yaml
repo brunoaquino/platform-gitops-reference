@@ -1,0 +1,12 @@
+# DEV is a lab namespace. I drop default-deny so kind users can curl without extra policies.
+# STG and PROD keep default-deny. That difference is the reason this is Kustomize, not a Helm value.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-all-ingress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+  ingress:
+    - {}

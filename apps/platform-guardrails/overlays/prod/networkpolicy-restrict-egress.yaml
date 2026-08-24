@@ -1,0 +1,23 @@
+# PROD adds an explicit egress policy. Combined with allow-dns, pods may resolve names
+# and talk inside the namespace. Arbitrary internet egress is not granted here.
+# kind does not prove this; CNI must implement NetworkPolicy.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: restrict-egress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector: {}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

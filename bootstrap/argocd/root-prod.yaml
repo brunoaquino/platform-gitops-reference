@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-prod
+  namespace: argocd
+  labels:
+    platform.brunoaquino.dev/env: prod
+    platform.brunoaquino.dev/role: app-of-apps
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/brunoaquino/platform-gitops-reference.git
+    targetRevision: main
+    path: environments/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  # Manual sync. Automated prune on production from main is a failure mode I have already seen.
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

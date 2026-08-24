@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: catalog-api-prod
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  labels:
+    platform.brunoaquino.dev/env: prod
+    platform.brunoaquino.dev/source: helm
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/brunoaquino/platform-gitops-reference.git
+    targetRevision: main
+    path: apps/catalog-api
+    helm:
+      releaseName: catalog-api
+      valueFiles:
+        - values.yaml
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: catalog-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

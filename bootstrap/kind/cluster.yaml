@@ -1,0 +1,6 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: gitops-ref
+nodes:
+  - role: control-plane
+# One node is enough. This is a delivery lab, not a HA control-plane study.
